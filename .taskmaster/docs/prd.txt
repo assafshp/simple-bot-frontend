@@ -1,0 +1,243 @@
+<context>
+# Overview  
+The Insurance AI Chatbot is a simple, professional customer service chatbot designed to provide instant assistance to insurance company clients. The chatbot enables customers to ask questions in Hebrew and receive AI-powered responses, improving accessibility and reducing support workload. The solution focuses on a minimal, user-friendly interface that maintains a professional appearance while ensuring seamless Hebrew language support with proper RTL (right-to-left) layout.
+
+# Core Features  
+## 1. Hebrew Chat Interface
+- **What it does**: Provides a clean, minimal chat interface with full Hebrew language support and RTL layout
+- **Why it's important**: Ensures native Hebrew speakers can interact naturally with the chatbot in their preferred language
+- **How it works**: React-based UI with RTL CSS styling, Hebrew font support, and proper text alignment
+
+## 2. Message Exchange System
+- **What it does**: Allows users to send messages and receive AI-generated responses
+- **Why it's important**: Core functionality that enables the conversation flow
+- **How it works**: User types a message, system sends it to the completion API with conversation history, displays the response
+
+## 3. Conversation History Management
+- **What it does**: Maintains context by tracking the conversation history throughout the session
+- **Why it's important**: Enables the AI to provide contextually relevant responses based on previous messages
+- **How it works**: Stores messages in an array, sends full history with each API request
+
+## 4. Transaction Tracking
+- **What it does**: Generates unique transaction IDs for each conversation session
+- **Why it's important**: Enables tracking, debugging, and potential analytics of user interactions
+- **How it works**: Creates timestamp-based transaction IDs in format "DD-MM-YYYY-HH:MM" when conversation starts
+
+## 5. Minimal Professional UI
+- **What it does**: Provides a clean, uncluttered interface suitable for a professional insurance company
+- **Why it's important**: Maintains brand professionalism while ensuring ease of use
+- **How it works**: Simple chat window with message bubbles, input field, and send button with professional styling
+
+# User Experience  
+## User Personas
+- **Primary**: Insurance policyholders seeking quick answers to questions about their policies, claims, or general insurance information
+- **Secondary**: Potential customers with questions about insurance products and services
+
+## Key User Flows
+1. **Initial Interaction**: User opens the chatbot, sees a welcome message or empty chat interface
+2. **Sending a Message**: User types a question in Hebrew, clicks send or presses Enter
+3. **Receiving Response**: System displays user message, shows loading indicator, then displays AI response
+4. **Continuing Conversation**: User can ask follow-up questions, system maintains context
+5. **Session Management**: Each conversation session has a unique transaction ID
+
+## UI/UX Considerations
+- RTL layout for Hebrew text (right-aligned messages, input field on right)
+- Clean, minimal design with professional color scheme
+- Clear message bubbles distinguishing user messages from AI responses
+- Loading indicators during API calls
+- Error handling with user-friendly Hebrew error messages
+- Responsive design for mobile and desktop
+- Accessible interface following WCAG guidelines
+</context>
+<PRD>
+# Technical Architecture  
+## System Components
+1. **React Frontend Application**
+   - Single Page Application (SPA) built with React
+   - Component-based architecture
+   - State management for messages and conversation history
+   - RTL CSS styling and Hebrew font integration
+
+2. **API Integration Layer**
+   - HTTP client for communication with completion API
+   - Request/response handling
+   - Error handling and retry logic
+   - Transaction ID generation
+
+3. **Message Management System**
+   - Local state management for conversation history
+   - Message formatting and display logic
+   - Session management
+
+## Data Models
+### Message Object
+```typescript
+{
+  id: string;           // Unique message identifier
+  text: string;         // Message content
+  sender: 'user' | 'ai'; // Message origin
+  timestamp: Date;      // When message was sent/received
+}
+```
+
+### API Request Payload
+```typescript
+{
+  message: string;              // Current user message
+  messages: string[];           // Array of previous messages in conversation
+  transaction_id: string;       // Format: "DD-MM-YYYY-HH:MM"
+}
+```
+
+### API Response
+```typescript
+{
+  response: string;     // AI-generated response text
+  // Additional fields as per API specification
+}
+```
+
+## APIs and Integrations
+- **Completion API Endpoint**: `POST http://localhost:5000/IHaveQuestion`
+- **Request Method**: POST
+- **Content-Type**: application/json
+- **Response Format**: JSON (to be confirmed based on actual API response)
+
+## Infrastructure Requirements
+- React development environment (Node.js, npm/yarn)
+- Build tool (Vite, Create React App, or similar)
+- Local development server
+- Access to completion API at localhost:5000
+- Modern web browser with Hebrew font support
+
+# Development Roadmap  
+## Phase 1: MVP - Core Chat Functionality
+- Set up React project with RTL support
+- Create basic chat UI components (message list, input field, send button)
+- Implement message sending functionality
+- Integrate with completion API
+- Display AI responses in chat interface
+- Basic error handling
+- Transaction ID generation
+
+## Phase 2: Enhanced User Experience
+- Add loading indicators during API calls
+- Implement proper error messages in Hebrew
+- Improve message bubble styling and layout
+- Add timestamps to messages
+- Implement Enter key submission
+- Add scroll-to-bottom functionality for new messages
+
+## Phase 3: Polish and Professional Styling
+- Professional color scheme and branding
+- Responsive design for mobile devices
+- Smooth animations and transitions
+- Accessibility improvements (keyboard navigation, screen reader support)
+- Hebrew font optimization
+- Message history persistence (localStorage)
+
+## Phase 4: Future Enhancements
+- Welcome message or initial prompt
+- Typing indicators
+- Message status indicators (sent, delivered, error)
+- Conversation export functionality
+- Analytics integration
+- Multi-language support (if needed)
+- File upload support (if needed)
+
+# Logical Dependency Chain
+## Foundation Layer (Must be built first)
+1. **React Project Setup**: Initialize React project with necessary dependencies
+2. **RTL Layout Foundation**: Configure RTL CSS, Hebrew fonts, and base styling
+3. **Basic UI Structure**: Create chat container, message list, and input components
+
+## Core Functionality Layer (Builds on foundation)
+4. **State Management**: Implement message state and conversation history management
+5. **API Integration**: Create API client and integrate with completion endpoint
+6. **Message Flow**: Connect UI to API, enable sending and receiving messages
+7. **Transaction ID System**: Implement transaction ID generation and tracking
+
+## Enhancement Layer (Builds on core functionality)
+8. **Loading States**: Add loading indicators and async handling
+9. **Error Handling**: Implement comprehensive error handling with Hebrew messages
+10. **UI Polish**: Enhance styling, animations, and user experience
+11. **Responsive Design**: Ensure mobile compatibility
+
+## Optimization Layer (Final improvements)
+12. **Performance Optimization**: Optimize rendering, API calls, and state updates
+13. **Accessibility**: Add keyboard navigation, ARIA labels, screen reader support
+14. **Persistence**: Implement localStorage for conversation history
+15. **Testing**: Add unit tests and integration tests
+
+# Risks and Mitigations  
+## Technical Challenges
+- **Risk**: RTL layout complications with React components
+  - **Mitigation**: Use CSS direction: rtl, test thoroughly with Hebrew text, leverage React libraries with RTL support
+
+- **Risk**: API response format unknown or inconsistent
+  - **Mitigation**: Implement flexible response parsing, add error handling for unexpected formats, document API contract
+
+- **Risk**: Hebrew font rendering issues across browsers
+  - **Mitigation**: Use web-safe Hebrew fonts, test on multiple browsers, provide fallback fonts
+
+## MVP Scope Management
+- **Risk**: Feature creep beyond minimal requirements
+  - **Mitigation**: Strictly adhere to MVP scope, defer enhancements to later phases, focus on core chat functionality first
+
+- **Risk**: Over-engineering the solution
+  - **Mitigation**: Keep UI minimal as specified, avoid unnecessary dependencies, use simple state management
+
+## Resource Constraints
+- **Risk**: API availability or performance issues
+  - **Mitigation**: Implement proper error handling, add retry logic, show user-friendly error messages
+
+- **Risk**: Development environment setup issues
+  - **Mitigation**: Document setup process, use standard React tooling, provide clear installation instructions
+
+# Appendix  
+## Technical Specifications
+
+### API Endpoint Details
+- **URL**: `http://localhost:5000/IHaveQuestion`
+- **Method**: POST
+- **Headers**: 
+  - Content-Type: application/json
+- **Request Body**:
+  ```json
+  {
+    "message": "string (current user message)",
+    "messages": ["string", "string", ...],
+    "transaction_id": "DD-MM-YYYY-HH:MM"
+  }
+  ```
+
+### Transaction ID Format
+- Pattern: `DD-MM-YYYY-HH:MM`
+- Example: `10-11-2025-13:10`
+- Generated at conversation start, reused for entire session
+
+### RTL Implementation Requirements
+- CSS `direction: rtl` on main container
+- Right-aligned text and UI elements
+- Hebrew font family: Arial, "Helvetica Neue", "Noto Sans Hebrew", or similar
+- Proper text alignment for mixed content
+
+### React Component Structure (Proposed)
+```
+App
+├── ChatContainer (RTL wrapper)
+    ├── MessageList
+    │   ├── Message (user)
+    │   └── Message (ai)
+    ├── InputArea
+    │   ├── TextInput
+    │   └── SendButton
+    └── LoadingIndicator
+```
+
+## Research Findings
+- React RTL support: Use CSS direction property and logical properties
+- Hebrew text handling: Ensure proper Unicode support and font rendering
+- Minimal UI patterns: Focus on chat interface best practices for professional applications
+</PRD>
+

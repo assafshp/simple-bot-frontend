@@ -1,0 +1,142 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Initialize React Project with RTL and Hebrew Support",
+        "description": "Set up a new React project with full RTL (right-to-left) layout and Hebrew font support, ensuring the development environment is ready for further implementation.",
+        "details": "Use Create React App (react-scripts@5.x) for fast setup. Install React 18.x, configure the main container with `direction: rtl` in CSS, and set the default font family to Arial, 'Helvetica Neue', 'Noto Sans Hebrew', or similar. Test Hebrew rendering in Chrome and Firefox. Add i18next@23.x for future extensibility, but keep initial implementation minimal. Ensure Node.js 20.x and npm 10.x are used for compatibility.",
+        "testStrategy": "Verify the app loads with a blank chat interface, text aligns right, and Hebrew characters render correctly across browsers. Use sample Hebrew text for validation.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Implement Minimal Chat UI Components",
+        "description": "Develop the core chat interface: chat container, message list, message bubble, input field, and send button, following a clean, professional design.",
+        "details": "Create functional components: ChatContainer, MessageList, MessageBubble, InputArea, SendButton. Use CSS Modules or styled-components@6.x for scoped RTL styling. Ensure message bubbles are right-aligned for user, left for AI, and input field is on the right. Use a professional color palette (e.g., blue/gray/white). Follow WCAG 2.2 guidelines for contrast and focus states.",
+        "testStrategy": "Render static messages in Hebrew and English, check alignment, spacing, and responsiveness on desktop and mobile. Validate keyboard navigation.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Set Up State Management for Messages and Conversation History",
+        "description": "Implement local state management to track conversation history, message objects, and session state within the React app.",
+        "details": "Use React's useState and useReducer for message state. Define the Message object as per PRD. Store messages in an array, each with id (uuid@9.x), text, sender, and timestamp. Prepare for future persistence (localStorage). Ensure state resets on session end.",
+        "testStrategy": "Send and display multiple messages, verify correct order, sender labeling, and timestamp accuracy. Test state reset on refresh.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 4,
+        "title": "Integrate Completion API for AI Responses",
+        "description": "Implement the API integration layer to send user messages and conversation history to the backend and display AI responses.",
+        "details": "Use axios@1.x for HTTP requests. POST to http://localhost:5000/IHaveQuestion with payload: { message, messages, transaction_id }. Handle JSON responses, parse 'response' field. Add retry logic (max 2 retries) for network errors. Use async/await and error boundaries. Prepare for flexible response parsing if API spec changes.",
+        "testStrategy": "Mock API responses using MSW (Mock Service Worker) for development. Validate correct payload, response parsing, and error handling.",
+        "priority": "high",
+        "dependencies": [
+          3
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "Implement Transaction ID Generation and Session Management",
+        "description": "Generate a unique transaction ID at the start of each conversation session and ensure it is included in all API requests.",
+        "details": "On chat start, generate transaction_id in 'DD-MM-YYYY-HH:MM' format using dayjs@1.x. Store in React state for session duration. Reset on new session. Ensure transaction_id is sent with every API call.",
+        "testStrategy": "Check transaction_id format and uniqueness. Validate that the same ID is used for all messages in a session and a new one is generated on session restart.",
+        "priority": "medium",
+        "dependencies": [
+          3
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "Add Loading Indicators and Async Handling",
+        "description": "Show a loading spinner or indicator while waiting for API responses to improve user experience.",
+        "details": "Add a LoadingIndicator component. Display it when awaiting API response. Disable input and send button during loading. Use CSS animations for smoothness. Ensure accessibility with ARIA live regions.",
+        "testStrategy": "Simulate slow API responses, verify loading indicator appears and disappears correctly. Ensure input is disabled during loading.",
+        "priority": "medium",
+        "dependencies": [
+          4
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Implement Comprehensive Error Handling with Hebrew Messages",
+        "description": "Handle API and network errors gracefully, displaying user-friendly error messages in Hebrew.",
+        "details": "Catch all errors from API calls. Map common errors (network, timeout, invalid response) to clear Hebrew messages. Display in chat as AI message bubble. Use i18next for message localization. Log errors to console for debugging.",
+        "testStrategy": "Force API failures and invalid responses, verify correct Hebrew error messages are shown and app remains usable.",
+        "priority": "medium",
+        "dependencies": [
+          4
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "Enhance UI with Timestamps, Enter Key Submission, and Scroll-to-Bottom",
+        "description": "Improve usability by adding message timestamps, enabling Enter key to send, and auto-scrolling to the latest message.",
+        "details": "Display timestamps (HH:MM) on each message using dayjs. Add onKeyDown handler to InputArea for Enter key submission. Use useRef and scrollIntoView for auto-scroll. Ensure all features work in RTL layout.",
+        "testStrategy": "Send multiple messages, verify timestamps, Enter key functionality, and that chat scrolls to the latest message automatically.",
+        "priority": "medium",
+        "dependencies": [
+          2,
+          3
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "Apply Responsive Design and Professional Styling",
+        "description": "Ensure the chat interface is fully responsive and visually aligned with a professional insurance brand.",
+        "details": "Use CSS flexbox and media queries for layout. Test on mobile and desktop. Refine color scheme, spacing, and font sizes. Add subtle transitions for message appearance. Use CSS logical properties for RTL compatibility.",
+        "testStrategy": "Test on Chrome and Safari mobile emulators, validate layout, touch targets, and visual consistency. Check for overflow and scaling issues.",
+        "priority": "medium",
+        "dependencies": [
+          2,
+          8
+        ],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "Implement Accessibility and LocalStorage Persistence",
+        "description": "Make the chat accessible (keyboard navigation, ARIA labels, screen reader support) and persist conversation history in localStorage.",
+        "details": "Add tabIndex, ARIA roles, and labels to all interactive elements. Test with screen readers (NVDA, VoiceOver). Store messages array in localStorage on update, load on app start. Provide a 'Clear Chat' option to reset history.",
+        "testStrategy": "Run axe-core accessibility tests, navigate via keyboard, test with screen readers. Refresh page and verify conversation history persists and can be cleared.",
+        "priority": "medium",
+        "dependencies": [
+          3,
+          9
+        ],
+        "status": "done",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2025-11-10T12:30:10.350Z",
+      "updated": "2025-11-10T12:45:43.911Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

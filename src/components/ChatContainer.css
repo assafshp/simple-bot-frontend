@@ -1,0 +1,108 @@
+.chat-container {
+  width: 100%;
+  max-width: 800px;
+  height: 90vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  direction: rtl;
+  position: relative;
+}
+
+.chat-container__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.chat-container__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.chat-container__clear-button {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-container__clear-button:hover {
+  background: var(--background);
+  border-color: var(--secondary-color);
+  color: var(--text-primary);
+}
+
+.chat-container__clear-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.chat-container__clear-button:active {
+  transform: scale(0.98);
+}
+
+.chat-container__messages-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .chat-container {
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .chat-container__header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .chat-container__title {
+    font-size: 1.1rem;
+  }
+  
+  .chat-container__clear-button {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-container__header {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .chat-container__title {
+    font-size: 1rem;
+  }
+  
+  .chat-container__clear-button {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  
+  .chat-container__clear-button span:last-child {
+    display: none; /* Hide text on very small screens, keep icon */
+  }
+}
